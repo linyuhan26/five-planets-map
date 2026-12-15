@@ -35,7 +35,7 @@
 <body>
 <div class="wrap">
   <div class="head">
-    <div class="title">🪐 五星球连接图 <span class="tiny">· 20:05 快照</span></div>
+    <div class="title">🪐 五星球连接图 <span class="tiny">· 21:03 快照</span></div>
     <label class="toggle"><input type="checkbox" id="pot"> 显示潜在连接</label>
   </div>
   <div id="scene"><div id="tip"></div></div>
@@ -83,8 +83,8 @@ const LINKS = [
   { a:"friday", b:"karen", lastContact:null },
   { a:"friday", b:"jarvis", lastContact:null },
 ];
-const SNAPSHOT = Date.parse("2026-12-15T20:05:00+09:00");
-const WEEK_USED = 87.8;
+const SNAPSHOT = Date.parse("2026-12-15T21:03:00+09:00");
+const WEEK_USED = 88.2;
 const statusOf = lc => { if(!lc) return "none"; const h=(SNAPSHOT-Date.parse(lc))/3600000; return h<=1?"active":h<=24?"today":"none"; };
 const statusLabel = s => s==="active"?"活跃中":s==="today"?"今日有往来":"当前无往来";
 const pad = n => n<10?"0"+n:""+n;
