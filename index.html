@@ -35,7 +35,7 @@
 <body>
 <div class="wrap">
   <div class="head">
-    <div class="title">🪐 五星球连接图 <span class="tiny">· 14:05 快照</span></div>
+    <div class="title">🪐 五星球连接图 <span class="tiny">· 15:04 快照</span></div>
     <label class="toggle"><input type="checkbox" id="pot"> 显示潜在连接</label>
   </div>
   <div id="scene"><div id="tip"></div></div>
@@ -60,20 +60,20 @@
 <script>
 const NODES = [
   { id:"brook", name:"Brook", role:"禹含 林 · 中心恒星（人类主人）", color:"#ffb703", share:null, tracked:false },
-  { id:"jido", name:"Jido", role:"日常助理", color:"#4cc9f0", share:9, tracked:true },
-  { id:"friday", name:"Friday", role:"界面美化与文件制作", color:"#f72585", share:14, tracked:true },
-  { id:"edith", name:"Edith", role:"逻辑梳理与阶段验收", color:"#b388ff", share:66, tracked:true },
-  { id:"karen", name:"Karen", role:"代码编写候补", color:"#80ed99", share:6, tracked:true },
+  { id:"jido", name:"Jido", role:"日常助理", color:"#4cc9f0", share:16, tracked:true },
+  { id:"friday", name:"Friday", role:"界面美化与文件制作", color:"#f72585", share:8, tracked:true },
+  { id:"edith", name:"Edith", role:"逻辑梳理与阶段验收", color:"#b388ff", share:65, tracked:true },
+  { id:"karen", name:"Karen", role:"代码编写候补", color:"#80ed99", share:8, tracked:true },
   { id:"jarvis", name:"Jarvis", role:"代码 / 测试 / 复核（由 Edith 分派）", color:"#ff9f6b", share:null, tracked:false },
 ];
 const LINKS = [
-  { a:"brook", b:"jido", lastContact:"2026-12-14T15:01:00+09:00" },
+  { a:"brook", b:"jido", lastContact:"2026-12-16T14:31:00+09:00" },
   { a:"brook", b:"friday", lastContact:"2026-12-14T14:56:00+09:00" },
   { a:"brook", b:"edith", lastContact:"2026-12-14T14:45:00+09:00" },
   { a:"brook", b:"karen", lastContact:null },
-  { a:"brook", b:"jarvis", lastContact:"2026-12-14T14:09:00+09:00", approx:true },
-  { a:"edith", b:"jarvis", lastContact:"2026-12-14T14:45:00+09:00" },
-  { a:"edith", b:"karen", lastContact:"2026-12-14T14:14:00+09:00" },
+  { a:"brook", b:"jarvis", lastContact:"2026-12-16T13:50:00+09:00", approx:true },
+  { a:"edith", b:"jarvis", lastContact:"2026-12-16T14:25:00+09:00" },
+  { a:"edith", b:"karen", lastContact:"2026-12-16T14:02:00+09:00" },
   { a:"karen", b:"jarvis", lastContact:"2026-12-14T14:36:00+09:00", indirect:true },
   { a:"jido", b:"friday", lastContact:null },
   { a:"jido", b:"edith", lastContact:null },
@@ -83,8 +83,8 @@ const LINKS = [
   { a:"friday", b:"karen", lastContact:null },
   { a:"friday", b:"jarvis", lastContact:null },
 ];
-const SNAPSHOT = Date.parse("2026-12-16T14:05:00+09:00");
-const WEEK_USED = 99.7;
+const SNAPSHOT = Date.parse("2026-12-16T15:04:00+09:00");
+const WEEK_USED = 100;
 const statusOf = lc => { if(!lc) return "none"; const h=(SNAPSHOT-Date.parse(lc))/3600000; return h<=1?"active":h<=24?"today":"none"; };
 const statusLabel = s => s==="active"?"活跃中":s==="today"?"今日有往来":"当前无往来";
 const pad = n => n<10?"0"+n:""+n;
@@ -93,7 +93,7 @@ const nameOf = id => (NODES.find(n=>n.id===id)||{name:id}).name;
 const rgba = (hex,a) => { const n=parseInt(hex.slice(1),16); return "rgba("+((n>>16)&255)+","+((n>>8)&255)+","+(n&255)+","+a+")"; };
 
 // charts
-const BARS = [["Edith",66,"66%"],["Friday",14,"14%"],["Jido",9,"9%"],["Karen",6,"6%"],["其他",0,"<1%"]];
+const BARS = [["Edith",65,"65%"],["Jido",16,"16%"],["Friday",8,"8%"],["Karen",8,"8%"],["其他",0,"<1%"]];
 function drawBars(id){ document.getElementById(id).innerHTML = BARS.map((b,i)=>'<div class="bar'+(i===0?' top':'')+'"><div class="n">'+b[0]+'</div><div class="t"><div class="f" style="width:'+b[1]+'%"></div></div><div class="v">'+b[2]+'</div></div>').join(""); }
 drawBars("b30"); drawBars("bw");
 (function(){ const z = WEEK_USED>=90?"#e74c3c":WEEK_USED>=70?"#f1c40f":"#2ecc71"; const st = WEEK_USED>=80?"接近上限":WEEK_USED>=70?"用量偏高":"正常"; const v=document.getElementById("limv"); v.textContent=WEEK_USED+"% · "+st; v.style.color=z; const f=document.getElementById("limf"); f.style.width=WEEK_USED+"%"; f.style.background=z; })();
